@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>
+    {% if page.title %}
+      {{ page.title | escape }} ·
+    {% endif %}
+    {{ site.title | escape }}
+  </title>
+
+  <meta
+    name="description"
+    content="{{ site.description | escape }}"
+  >
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/faculty.css' | relative_url }}"
+  >
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a
+        class="site-title"
+        href="{{ '/' | relative_url }}"
+      >
+        CPSI 22003 Faculty Resources
+      </a>
+
+      <p class="site-subtitle">
+        Modern Front-End Application Development Using the Native Web Platform
+      </p>
+    </div>
+  </header>
+
+  <main
+    id="main-content"
+    class="document-shell"
+    tabindex="-1"
+  >
+    <nav class="document-navigation" aria-label="Document navigation">
+      <a href="{{ '/' | relative_url }}">
+        ← Return to Faculty Index
+      </a>
+    </nav>
+
+    <article class="faculty-document">
+      {{ content }}
+    </article>
+
+    <nav class="document-navigation document-navigation--footer"
+         aria-label="Document footer navigation">
+      <a href="{{ '/' | relative_url }}">
+        ← Return to Faculty Index
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      CPSI 22003 Web Development II · Instructor Resource
+    </p>
+  </footer>
+</body>
+</html>

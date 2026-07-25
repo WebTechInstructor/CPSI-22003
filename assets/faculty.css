@@ -1,0 +1,259 @@
+:root {
+  color-scheme: dark;
+
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-surface-raised: #1f2937;
+  --color-border: #374151;
+  --color-text: #e5e7eb;
+  --color-muted: #a7b0c0;
+  --color-heading: #ffffff;
+  --color-link: #7dd3fc;
+  --color-link-hover: #bae6fd;
+  --color-focus: #fbbf24;
+  --color-code: #0f172a;
+
+  --content-width: 76rem;
+  --reading-width: 68rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+a:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.25rem;
+  border-radius: 0.15rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.7rem 1rem;
+  background: var(--color-focus);
+  color: #111827;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.site-header__inner,
+.document-shell,
+.site-footer {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header__inner {
+  padding-block: 1.5rem;
+}
+
+.site-title {
+  color: var(--color-heading);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+}
+
+.document-shell {
+  padding-block: 2rem 4rem;
+}
+
+.document-navigation {
+  width: min(100%, var(--reading-width));
+  margin: 0 auto 1.25rem;
+}
+
+.document-navigation--footer {
+  margin-top: 2rem;
+  margin-bottom: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.faculty-document {
+  width: min(100%, var(--reading-width));
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-heading);
+  line-height: 1.25;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+  margin-top: 2rem;
+}
+
+blockquote {
+  margin-inline: 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 0.3rem solid var(--color-link);
+  background: var(--color-surface-raised);
+}
+
+pre,
+code {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+}
+
+code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--color-code);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-code);
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--color-surface-raised);
+  color: var(--color-heading);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.site-footer {
+  padding-block: 1.5rem 3rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .site-header__inner,
+  .document-shell,
+  .site-footer {
+    width: min(100% - 1rem, var(--content-width));
+  }
+
+  .faculty-document {
+    padding: 1rem;
+    border-radius: 0.4rem;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .site-header,
+  .site-footer,
+  .document-navigation,
+  .skip-link {
+    display: none;
+  }
+
+  .faculty-document {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  a {
+    color: inherit;
+  }
+}

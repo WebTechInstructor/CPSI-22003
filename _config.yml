@@ -1,0 +1,22 @@
+title: CPSI 22003 Faculty Resources
+description: Instructor-facing course delivery materials for Web Development II
+
+markdown: kramdown
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: faculty
+
+relative_links:
+  enabled: true
+  collections: false
+
+exclude:
+  - scripts
+  - "*.zip"
+  - "*.sha256.txt"
+  - node_modules
+  - vendor
