@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a workshop session and add an optional preparation note.">
+  <title>Workshop Check-In</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <p class="eyebrow">CPSI 22003 · Workflow Baseline</p>
+      <h1>Workshop Check-In</h1>
+      <p>Choose a session and share anything that will help you prepare.</p>
+    </div>
+  </header>
+
+  <main class="wrapper page-layout">
+    <section aria-labelledby="sessions-heading">
+      <h2 id="sessions-heading">Available sessions</h2>
+      <div class="session-list">
+        <article class="session-card">
+          <h3>Git and GitHub Refresh</h3>
+          <p>Practice the repository, commit, push, and deployment workflow.</p>
+          <p><strong>Time:</strong> Tuesday, 2:00 PM</p>
+        </article>
+
+        <article class="session-card">
+          <h3>Accessible HTML Review</h3>
+          <p>Review landmarks, headings, labels, and native controls.</p>
+          <p><strong>Time:</strong> Thursday, 2:00 PM</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="check-in-panel" aria-labelledby="check-in-heading">
+      <h2 id="check-in-heading">Check in</h2>
+      <form action="./" method="get" id="check-in-form">
+        <div class="field">
+          <label for="session">Session</label>
+          <select id="session" name="session" required>
+            <option value="">Choose a session</option>
+            <option value="git-workflow">Git and GitHub Refresh</option>
+            <option value="accessible-html">Accessible HTML Review</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="preparation-note">Preparation note <span>(optional)</span></label>
+          <p id="note-help" class="field-help">Share a question or goal in 240 characters or fewer.</p>
+          <textarea
+            id="preparation-note"
+            name="note"
+            rows="6"
+            maxlength="240"
+            aria-describedby="note-help"
+          ></textarea>
+          <!-- The hidden output is available for the Module 01 enhancement. -->
+          <output id="note-count" for="preparation-note" hidden>0 of 240 characters</output>
+        </div>
+
+        <button type="submit">Submit check-in</button>
+      </form>
+
+      <!-- JavaScript may reveal and update this region after submission. -->
+      <p id="confirmation" class="confirmation" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Workflow Baseline · Build, inspect, verify, document, deploy.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

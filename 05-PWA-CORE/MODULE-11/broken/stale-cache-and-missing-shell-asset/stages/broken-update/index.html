@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Instructor demonstration of a small task-focused field notes application.">
+  <meta name="theme-color" content="#185f8d">
+  <title>Field Notes Tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <p class="eyebrow">Instructor demonstration</p>
+      <p><strong>Diagnostic update 2</strong></p>
+      <h1>Field Notes Tracker</h1>
+      <p>A user can record and review a field observation so that important details remain available during and after a visit.</p>
+    </div>
+  </header>
+
+  <main class="wrapper" id="main-content">
+    <section class="panel" aria-labelledby="record-heading">
+      <h2 id="record-heading">Record an observation</h2>
+      <form id="note-form">
+        <div class="field">
+          <label for="observation">Observation</label>
+          <p class="hint" id="observation-hint">Use short, fictional, non-sensitive field information. Maximum 240 characters.</p>
+          <textarea id="observation" name="observation" rows="5" maxlength="240" required aria-describedby="observation-hint"></textarea>
+        </div>
+
+        <div class="check-field">
+          <input id="important" name="important" type="checkbox">
+          <label for="important">Mark this observation as important</label>
+        </div>
+
+        <button type="submit">Save observation</button>
+      </form>
+      <p class="status" id="task-status" role="status">Ready to record an observation.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="review-heading">
+      <h2 id="review-heading">Review observations</h2>
+      <p id="empty-state">No observations yet. Record the first short note when useful details are available.</p>
+      <ul class="notes-list" id="notes-list"></ul>
+    </section>
+
+    <aside class="panel reference-panel" aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Optional observation prompt</h2>
+      <p id="reference-prompt">Loading an optional prompt...</p>
+      <p class="reference-status" id="reference-status" role="status">This reference is optional. Notes do not depend on it.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>Stores only short fictional notes in this browser. No account, server, precise location, or external API is used.</p>
+    </div>
+  </footer>
+</body>
+</html>

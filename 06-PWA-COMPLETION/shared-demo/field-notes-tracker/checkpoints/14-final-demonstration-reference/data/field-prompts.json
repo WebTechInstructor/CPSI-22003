@@ -1,0 +1,7 @@
+{
+  "prompts": [
+    "What detail changed since the last observation?",
+    "Which condition should be checked again later?",
+    "What evidence supports this observation?"
+  ]
+}

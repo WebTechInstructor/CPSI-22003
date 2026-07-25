@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #eef2f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0, #eef2f7 100%);
+}
+
+.site-header {
+  width: min(calc(100% - 2rem), 920px);
+  margin: 0 auto;
+  padding: 3rem 0 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: #315aa8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.6rem;
+  font-size: 2.35rem;
+}
+
+.site-header > p:last-child {
+  max-width: 62ch;
+  color: #526078;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(calc(100% - 2rem), 920px);
+  margin: 0 auto 4rem;
+}
+
+.request-panel,
+.next-steps-card {
+  border: 1px solid #d8deea;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgb(23 32 51 / 8%);
+}
+
+.request-panel {
+  padding: 2rem;
+}
+
+.next-steps-card {
+  align-self: start;
+  padding: 1.5rem;
+}
+
+.field-group {
+  margin-bottom: 1.5rem;
+}
+
+.field-label,
+label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-weight: 750;
+}
+
+.subject-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.subject-card {
+  min-height: 118px;
+  padding: 1rem;
+  border: 2px solid #d8deea;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.subject-card:hover,
+.subject-card.selected {
+  border-color: #315aa8;
+  background: #edf3ff;
+}
+
+.subject-card strong,
+.subject-card span {
+  display: block;
+}
+
+.subject-card span {
+  margin-top: 0.45rem;
+  color: #61708a;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+select,
+input,
+button {
+  width: 100%;
+  border: 1px solid #b8c2d4;
+  border-radius: 9px;
+  font: inherit;
+}
+
+select,
+input {
+  padding: 0.8rem 0.9rem;
+  background: #ffffff;
+}
+
+.helper-text {
+  margin: 0.45rem 0 0;
+  color: #66738b;
+  font-size: 0.86rem;
+}
+
+.submit-button {
+  padding: 0.88rem 1rem;
+  border-color: #244a92;
+  background: #315aa8;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.next-steps-card ol {
+  padding-left: 1.25rem;
+  color: #526078;
+  line-height: 1.55;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+  padding: 0.9rem;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  color: #526078;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #8a94a6;
+}
+
+.status-card[data-state="incomplete"] .status-dot {
+  background: #b42318;
+}
+
+.status-card[data-state="complete"] .status-dot {
+  background: #16803b;
+}
+
+
+/* One meaningful wider-width adjustment restores the two-column composition. */
+@media (min-width: 700px) {
+  .subject-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1.9fr) minmax(250px, 1fr);
+  }
+}

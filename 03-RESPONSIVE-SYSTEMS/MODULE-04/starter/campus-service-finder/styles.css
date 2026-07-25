@@ -1,0 +1,121 @@
+/*
+  Student starter boundary:
+  - The page is readable and keyboard-accessible.
+  - The supplied content and logical source order are already present.
+  - The responsive card system, custom-property system, and wider layout decision
+    are intentionally unfinished for student work.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  color: #1f2933;
+  background: #f7f8fa;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: #174f8a;
+}
+
+a:focus-visible {
+  outline: 3px solid #f0a202;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: -5rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+}
+
+.page-shell {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header,
+.site-footer {
+  padding-block: 1rem;
+  background: #16324f;
+  color: #ffffff;
+}
+
+.site-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+main {
+  padding-block: 2rem 3rem;
+}
+
+.page-intro,
+.services {
+  margin-block-end: 2rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-block-start: 0;
+}
+
+.category-links,
+.service-list {
+  padding-inline-start: 1.25rem;
+}
+
+.service-list {
+  /* Student decision: turn this supplied content into one reusable pattern. */
+}
+
+.service-card {
+  /* Student decision: establish the narrow-width card baseline here. */
+  margin-block-end: 1.5rem;
+}
+
+.service-details div {
+  margin-block-end: 0.5rem;
+}
+
+.service-details dt {
+  font-weight: 700;
+}
+
+.service-details dd {
+  margin-inline-start: 0;
+}
+
+.service-action {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+/*
+  Student decision locations:
+  1. Add a small, purposeful set of custom properties.
+  2. Build a flexible repeated-card layout.
+  3. Choose one wider-width change because the content benefits from it.
+  4. Check narrow, medium, wide, keyboard order, and increased zoom.
+*/

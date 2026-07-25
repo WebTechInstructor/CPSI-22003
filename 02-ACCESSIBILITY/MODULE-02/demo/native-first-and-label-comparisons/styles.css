@@ -1,0 +1,84 @@
+:root {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: #172033;
+  background: #f4f6fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(100% - 2rem, 980px);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+section {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid #d8deea;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.comparison-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+article {
+  padding: 1rem;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+}
+
+button,
+.fake-control,
+.action-link,
+input {
+  display: inline-block;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid #315aa8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  font: inherit;
+}
+
+button,
+.fake-control,
+.action-link {
+  cursor: pointer;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 750;
+}
+
+button:focus-visible,
+.action-link:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 3px;
+}
+
+.result {
+  min-height: 1.5rem;
+  margin-top: 1.5rem;
+  font-weight: 750;
+}
+
+@media (min-width: 720px) {
+  .comparison-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

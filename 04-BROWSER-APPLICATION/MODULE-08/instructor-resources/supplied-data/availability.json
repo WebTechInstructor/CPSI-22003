@@ -1,0 +1,24 @@
+{
+  "services": [
+    {
+      "id": "academic-success",
+      "availability": "Same-day tutoring openings are available after 2 p.m."
+    },
+    {
+      "id": "writing-center",
+      "availability": "Drop-in feedback is available until 5 p.m."
+    },
+    {
+      "id": "counseling",
+      "availability": "New appointments are available later this week."
+    },
+    {
+      "id": "accessibility-resources",
+      "availability": null
+    },
+    {
+      "id": "financial-aid",
+      "availability": "Walk-in support is available until 4 p.m."
+    }
+  ]
+}

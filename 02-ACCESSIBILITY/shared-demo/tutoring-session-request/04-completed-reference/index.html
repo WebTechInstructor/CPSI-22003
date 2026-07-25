@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutoring Session Request</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Student Learning Center</p>
+    <h1>Tutoring Session Request</h1>
+    <p>Choose a subject and preferred time. A tutor will follow up using your school email.</p>
+  </header>
+
+  <!-- The supplied purpose and content are preserved. The structure now exposes clear regions. -->
+  <main class="app-shell">
+    <section class="request-panel" aria-labelledby="request-heading">
+      <h2 id="request-heading">Request details</h2>
+
+      <form id="request-form" novalidate>
+        <fieldset class="field-group subject-group">
+          <legend>Subject</legend>
+
+          <!-- Native radios provide names, values, focus, and expected keyboard behavior. -->
+          <div class="subject-options">
+            <label class="subject-card">
+              <input type="radio" name="subject" value="Web Development" required>
+              <strong>Web Development</strong>
+              <span>HTML, CSS, and JavaScript</span>
+            </label>
+            <label class="subject-card">
+              <input type="radio" name="subject" value="Database Concepts">
+              <strong>Database Concepts</strong>
+              <span>Queries, models, and data organization</span>
+            </label>
+            <label class="subject-card">
+              <input type="radio" name="subject" value="Programming Foundations">
+              <strong>Programming Foundations</strong>
+              <span>Problem solving and core syntax</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="preferred-time">Preferred time</label>
+          <select id="preferred-time" name="preferred-time" required>
+            <option value="">Choose a time</option>
+            <option>Morning, 9:00-11:00</option>
+            <option>Afternoon, 1:00-3:00</option>
+            <option>Evening, 5:00-7:00</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="student-email">School email address</label>
+          <input
+            id="student-email"
+            name="student-email"
+            type="email"
+            aria-describedby="email-help"
+            required
+          >
+          <p class="helper-text" id="email-help">Use the email account you check most often.</p>
+        </div>
+
+        <button class="submit-button" type="submit">Submit request</button>
+      </form>
+    </section>
+
+    <aside class="next-steps-card">
+      <h2>What happens next?</h2>
+      <ol>
+        <li>The Learning Center reviews your request.</li>
+        <li>A tutor sends available meeting options.</li>
+        <li>You confirm the session by email.</li>
+      </ol>
+
+      <!-- Text communicates the result. The colored dot is decorative reinforcement only. -->
+      <div class="status-card" id="request-status" data-state="idle" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-message">Request not submitted.</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native-First and Label Comparisons</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Native-First and Label Comparisons</h1>
+    <p>These neutral examples demonstrate transferable decisions without completing another repair on the assessed interface.</p>
+
+    <section>
+      <h2>1. Action control</h2>
+      <div class="comparison-grid">
+        <article>
+          <h3>Weak pattern</h3>
+          <div class="fake-control" id="fake-save" tabindex="0">Save note</div>
+          <p>Focusable does not mean fully keyboard operable.</p>
+        </article>
+        <article>
+          <h3>Native-first pattern</h3>
+          <button type="button" id="native-save">Save note</button>
+          <p>The button supplies expected focus and keyboard activation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Label and instruction relationship</h2>
+      <div class="comparison-grid">
+        <article>
+          <h3>Weak pattern</h3>
+          <input type="email" placeholder="School email address">
+          <p>Use the account you check most often.</p>
+        </article>
+        <article>
+          <h3>Connected pattern</h3>
+          <label for="example-email">School email address</label>
+          <input id="example-email" type="email" aria-describedby="email-help">
+          <p id="email-help">Use the account you check most often.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Role patch versus correct element</h2>
+      <div class="comparison-grid">
+        <article>
+          <h3>Weak pattern</h3>
+          <a class="action-link" href="#saved" role="button">Submit request</a>
+          <p>A role changes exposed meaning, not every native interaction detail.</p>
+        </article>
+        <article>
+          <h3>Native-first pattern</h3>
+          <button type="button">Submit request</button>
+          <p>Use the element whose built-in purpose matches the action.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="result" id="demo-result" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

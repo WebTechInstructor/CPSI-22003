@@ -1,0 +1,97 @@
+:root {
+  --color-ink: #1f2933;
+  --color-muted: #52606d;
+  --color-surface: #ffffff;
+  --color-accent: #174f8a;
+  --color-focus: #f0a202;
+  --color-border: #cbd2d9;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --page-max: 72rem;
+  --text-max: 65ch;
+  --radius: 0.5rem;
+}
+
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+body { margin: 0; color: var(--color-ink); background: #f7f8fa; }
+a { color: var(--color-accent); }
+a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.skip-link { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -5rem; padding: var(--space-2) var(--space-3); background: var(--color-surface); z-index: 10; }
+.skip-link:focus { inset-block-start: var(--space-3); }
+.page-shell { width: min(100% - 2rem, var(--page-max)); margin-inline: auto; }
+.site-header, .site-footer { padding-block: var(--space-3); background: #16324f; color: #fff; }
+.site-name { margin: 0; font-weight: 700; }
+main { padding-block: var(--space-5) 3rem; }
+.page-intro, .services { margin-block-end: var(--space-5); }
+.intro-copy { max-width: var(--text-max); }
+.eyebrow, .service-category { color: var(--color-muted); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+h1, h2, h3, p { margin-block-start: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.lede { max-width: var(--text-max); font-size: 1.1rem; }
+.category-label { margin-block-end: var(--space-1); font-weight: 700; }
+.category-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.category-links a { display: inline-block; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); text-decoration: none; }
+.category-links a:hover { text-decoration: underline; }
+.service-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.service-card { display: flex; min-height: 100%; flex-direction: column; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.service-card h3 { margin-block-end: var(--space-2); }
+.service-category { margin-block-end: var(--space-1); }
+.service-details { display: grid; gap: var(--space-1); margin-block: auto var(--space-3); padding-block-start: var(--space-3); }
+.service-details div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-2); }
+.service-details dt { font-weight: 700; }
+.service-details dd { margin: 0; }
+.service-action { align-self: flex-start; padding: var(--space-2) var(--space-3); border-radius: 0.35rem; background: var(--color-accent); color: #fff; font-weight: 700; text-decoration: none; }
+.service-action:hover { text-decoration: underline; }
+.site-footer p { margin: 0; }
+
+/*
+  A flexible repeated pattern can respond before a media query is necessary.
+  min(100%, 18rem) prevents the minimum from forcing overflow on very narrow screens.
+*/
+.service-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+/*
+  Content-driven wider adjustment:
+  At roughly 48rem, the introduction and category navigation have enough room
+  to share a row without squeezing either region. Source order does not change.
+*/
+@media (min-width: 48rem) {
+  .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 0.65fr);
+    gap: var(--space-5);
+    align-items: end;
+  }
+
+  .category-nav {
+    justify-self: end;
+    max-width: 22rem;
+  }
+
+  .category-links {
+    justify-content: flex-end;
+  }
+}
+
+
+/*
+  Controlled Module 05 diagnostic defects.
+  1. The first card has a fixed minimum that forces narrow overflow.
+  2. The introductory line has no readable-measure limit on wide screens.
+  Reproduce both failures before discussing the repair.
+*/
+.service-item:first-child {
+  min-inline-size: 30rem;
+}
+
+.intro-copy,
+.lede {
+  max-width: none;
+}

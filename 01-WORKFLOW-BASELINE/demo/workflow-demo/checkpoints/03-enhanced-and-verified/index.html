@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a Learning Lab support session.">
+  <title>Learning Lab Check-In</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <p class="eyebrow">Instructor demonstration</p>
+      <h1>Learning Lab Check-In</h1>
+      <p>Select a support session and add an optional question.</p>
+    </div>
+  </header>
+
+  <main class="wrapper page-layout">
+    <section aria-labelledby="support-heading">
+      <h2 id="support-heading">Support sessions</h2>
+      <div class="session-list">
+        <article class="session-card">
+          <h3>Repository Workflow</h3>
+          <p>Practice a small change, commit, push, and deployed verification.</p>
+          <p><strong>Wednesday:</strong> 1:00 PM</p>
+        </article>
+        <article class="session-card">
+          <h3>HTML Structure</h3>
+          <p>Review landmarks, headings, labels, and native controls.</p>
+          <p><strong>Friday:</strong> 1:00 PM</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="check-in-panel" aria-labelledby="check-in-heading">
+      <h2 id="check-in-heading">Reserve a place</h2>
+      <form action="./" method="get" id="check-in-form">
+        <div class="field">
+          <label for="session">Support session</label>
+          <select id="session" name="session" required>
+            <option value="">Choose a session</option>
+            <option value="repository">Repository Workflow</option>
+            <option value="html">HTML Structure</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="question">Question <span>(optional)</span></label>
+          <p id="question-help" class="field-help">Use 180 characters or fewer.</p>
+          <textarea id="question" name="question" rows="5" maxlength="180" aria-describedby="question-help"></textarea>
+          <output id="question-count" for="question" hidden>0 of 180 characters</output>
+        </div>
+
+        <button type="submit">Reserve session</button>
+      </form>
+      <p id="confirmation" class="confirmation" hidden aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper"><p>Learning Lab · Small, verifiable improvements.</p></div>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

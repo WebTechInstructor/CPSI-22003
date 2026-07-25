@@ -1,0 +1,23 @@
+/* Intentionally broken for instructor diagnosis. Do not distribute as a solution. */
+* { box-sizing: border-box; }
+html { font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; color: #1f2933; background: #f7f8fa; }
+a:focus-visible { outline: 3px solid #f0a202; outline-offset: 3px; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; }
+.skip-link:focus { top: 1rem; background: #fff; padding: 0.75rem; }
+.page-shell { width: 960px; margin-inline: auto; }
+.site-header, .site-footer { padding: 1rem 0; background: #16324f; color: #fff; }
+.site-name, .site-footer p { margin: 0; }
+main { padding-block: 2rem; }
+.intro-copy { width: 92ch; }
+.category-links { display: flex; gap: 1rem; padding: 0; list-style: none; white-space: nowrap; }
+.service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.service-item { width: 300px; }
+/* Visual order no longer matches DOM and keyboard order. */
+.service-item:nth-child(1) { order: 3; }
+.service-item:nth-child(2) { order: 1; }
+.service-item:nth-child(3) { order: 2; }
+.service-card { min-height: 100%; padding: 1rem; border: 1px solid #89939e; background: #fff; }
+.service-details dd { margin-inline-start: 0; }
+.service-action { display: inline-block; margin-top: 1rem; padding: 0.75rem; background: #174f8a; color: #fff; }
+.diagnostic-note { margin-block: 1.5rem; padding: 1rem; border: 3px solid #a33; background: #fff2f2; }

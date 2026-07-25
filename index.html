@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Instructor-facing delivery hub for CPSI 22003 Web Development II.">
+  <meta name="color-scheme" content="dark">
+  <title>CPSI 22003 Faculty Delivery Hub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #07101d;
+      --page-soft: #0a1424;
+      --surface: #101c2f;
+      --surface-strong: #15233a;
+      --surface-hover: #1b2d49;
+      --border: #2d405d;
+      --border-soft: #22344f;
+      --text: #eef5ff;
+      --muted: #aebfd6;
+      --subtle: #7f94b0;
+      --accent: #72b8ff;
+      --accent-strong: #9dceff;
+      --teal: #60e2cd;
+      --gold: #f7c873;
+      --rose: #ff9da8;
+      --shadow: 0 18px 60px rgb(0 0 0 / 0.28);
+      --radius: 1.1rem;
+      --content: 92rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 18rem;
+      background:
+        radial-gradient(circle at 8% -5%, rgb(44 115 184 / 0.22), transparent 28rem),
+        radial-gradient(circle at 92% 4%, rgb(49 173 151 / 0.12), transparent 24rem),
+        var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.65rem;
+      background: var(--gold);
+      color: #17120a;
+      font-weight: 800;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell { width: min(calc(100% - 2rem), var(--content)); margin-inline: auto; }
+
+    .site-header {
+      padding: clamp(3rem, 7vw, 6.5rem) 0 2.5rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: end;
+      grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.75fr);
+    }
+
+    .kicker,
+    .eyebrow {
+      margin: 0 0 0.45rem;
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4, p { margin-top: 0; }
+
+    h1 {
+      max-width: 17ch;
+      margin-bottom: 1rem;
+      font-size: clamp(2.55rem, 7vw, 5.7rem);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+    }
+
+    .lede { max-width: 66ch; margin-bottom: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+    .course-label {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgb(21 35 58 / 0.92), rgb(10 20 36 / 0.88));
+      box-shadow: var(--shadow);
+    }
+
+    .course-label strong { display: block; margin-bottom: 0.35rem; font-size: 1.15rem; }
+    .course-label span { color: var(--muted); }
+
+    main { padding: 2.5rem 0 5rem; }
+
+    .notice {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgb(247 200 115 / 0.42);
+      border-radius: 0.9rem;
+      background: rgb(247 200 115 / 0.08);
+    }
+
+    .notice strong { color: var(--gold); }
+    .notice p { margin: 0; color: #e7d7b8; }
+    .notice-icon { font-size: 1.2rem; line-height: 1.3; }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .panel {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: rgb(16 28 47 / 0.78);
+      box-shadow: 0 14px 40px rgb(0 0 0 / 0.16);
+    }
+
+    .panel h2 { margin-bottom: 0.55rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .panel p { color: var(--muted); }
+
+    .instruction-list {
+      margin: 1.2rem 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+
+    .instruction-list li {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      padding: 0.72rem 0;
+      border-top: 1px solid var(--border-soft);
+      counter-increment: steps;
+    }
+
+    .instruction-list li::before {
+      content: counter(steps);
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: rgb(114 184 255 / 0.13);
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .folder-map { margin: 0; display: grid; gap: 0.55rem; }
+    .folder-map div { display: grid; grid-template-columns: 2.3rem 1fr; gap: 0.65rem; align-items: baseline; }
+    .folder-map dt { color: var(--teal); font-weight: 900; }
+    .folder-map dd { margin: 0; color: var(--muted); }
+    .folder-map code { color: var(--text); font-size: 0.82rem; }
+
+    .arc-nav { margin: 0 0 3.5rem; }
+    .arc-nav h2 { margin-bottom: 1rem; }
+    .arc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .arc-card {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      min-height: 5.25rem;
+      padding: 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.9rem;
+      background: var(--surface);
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .arc-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-hover); }
+    .arc-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 2.55rem;
+      width: 2.55rem;
+      height: 2.55rem;
+      border-radius: 0.8rem;
+      background: rgb(96 226 205 / 0.11);
+      color: var(--teal);
+      font-weight: 900;
+    }
+    .arc-card strong, .arc-card small { display: block; }
+    .arc-card small { margin-top: 0.18rem; color: var(--subtle); }
+
+    .search-panel {
+      position: sticky;
+      z-index: 10;
+      top: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin: 0 0 3.75rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: rgb(7 16 29 / 0.94);
+      box-shadow: 0 12px 30px rgb(0 0 0 / 0.28);
+      backdrop-filter: blur(14px);
+    }
+    .search-panel label { display: block; margin-bottom: 0.4rem; font-weight: 800; }
+    .search-panel input {
+      width: 100%;
+      min-height: 2.85rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+    .search-meta { margin: 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+
+    .course-section { scroll-margin-top: 7.5rem; margin-bottom: 5rem; }
+    .section-heading {
+      display: flex;
+      gap: 1rem;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading h2 { margin-bottom: 0.35rem; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -0.035em; }
+    .section-heading p:not(.eyebrow) { max-width: 70ch; margin-bottom: 0; color: var(--muted); }
+    .section-heading code {
+      max-width: 22rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.55rem;
+      background: var(--page-soft);
+      color: var(--accent-strong);
+      overflow-wrap: anywhere;
+    }
+
+    .batch-files { margin: 0 0 1rem; }
+    .module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .module-card {
+      scroll-margin-top: 7.5rem;
+      padding: clamp(1.2rem, 3vw, 1.65rem);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgb(21 35 58 / 0.78), rgb(11 22 39 / 0.9));
+      box-shadow: 0 14px 38px rgb(0 0 0 / 0.18);
+    }
+    .module-heading { display: flex; gap: 0.95rem; align-items: center; }
+    .module-heading h3 { margin-bottom: 0; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.18; }
+    .module-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 3.1rem;
+      width: 3.1rem;
+      height: 3.1rem;
+      border: 1px solid rgb(114 184 255 / 0.36);
+      border-radius: 0.9rem;
+      background: rgb(114 184 255 / 0.09);
+      color: var(--accent-strong);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .module-description { margin: 1rem 0; color: var(--muted); }
+    .module-card h4 { margin: 1.15rem 0 0.55rem; font-size: 0.9rem; letter-spacing: 0.045em; text-transform: uppercase; }
+
+    .status-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; min-height: 1.7rem; }
+    .status-tag { padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; }
+    .starter-tag { background: rgb(96 226 205 / 0.11); color: var(--teal); }
+    .demo-tag { background: rgb(114 184 255 / 0.11); color: var(--accent-strong); }
+    .diagnostic-tag { background: rgb(255 157 168 / 0.11); color: var(--rose); }
+
+    .resource-list { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+    .resource-link {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.55rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid transparent;
+      border-radius: 0.65rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .resource-link:hover { border-color: var(--border); background: rgb(255 255 255 / 0.035); color: var(--text); }
+    .resource-link span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .resource-type { flex: 0 0 auto; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.68rem; font-weight: 800; }
+    .type-doc { background: rgb(114 184 255 / 0.1); color: var(--accent-strong); }
+    .type-preview { background: rgb(96 226 205 / 0.1); color: var(--teal); }
+    .type-diagnostic { background: rgb(255 157 168 / 0.1); color: var(--rose); }
+
+    .details-stack { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+    details { border: 1px solid var(--border-soft); border-radius: 0.72rem; background: rgb(7 16 29 / 0.28); }
+    summary {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.7rem;
+      padding: 0.65rem 0.75rem;
+      color: var(--text);
+      font-weight: 780;
+      cursor: pointer;
+    }
+    details[open] summary { border-bottom: 1px solid var(--border-soft); }
+    details .resource-list { padding: 0.55rem; }
+    .count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.06);
+      color: var(--subtle);
+      font-size: 0.72rem;
+    }
+
+    .reference-section { margin: 1rem 0 4rem; }
+    .reference-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
+
+    .site-footer { padding: 2rem 0 3.5rem; border-top: 1px solid var(--border-soft); color: var(--subtle); }
+    .site-footer .shell { display: flex; gap: 1rem; justify-content: space-between; align-items: center; }
+    .site-footer p { margin: 0; }
+    .top-link { color: var(--accent-strong); font-weight: 750; text-decoration: none; }
+
+    .empty-state { display: none; margin: 2rem 0; padding: 1.25rem; border: 1px dashed var(--border); border-radius: 0.9rem; color: var(--muted); text-align: center; }
+    .empty-state[data-visible="true"] { display: block; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 64rem) {
+      .header-grid, .intro-grid, .reference-grid { grid-template-columns: 1fr; }
+      .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .module-grid { grid-template-columns: 1fr; }
+      .course-label { max-width: 34rem; }
+    }
+
+    @media (max-width: 42rem) {
+      .shell { width: min(calc(100% - 1rem), var(--content)); }
+      .arc-grid { grid-template-columns: 1fr; }
+      .section-heading { display: block; }
+      .section-heading code { display: inline-block; margin-top: 0.9rem; }
+      .search-panel { grid-template-columns: 1fr; top: 0.4rem; }
+      .search-meta { white-space: normal; }
+      .resource-link { align-items: flex-start; }
+      .site-footer .shell { display: block; }
+      .top-link { display: inline-block; margin-top: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to faculty resources</a>
+
+  <header class="site-header">
+    <div class="shell header-grid">
+      <div>
+        <p class="kicker">Instructor delivery system</p>
+        <h1>CPSI 22003 Faculty Delivery Hub</h1>
+        <p class="lede">A course-wide index for teaching <strong>Modern Front-End Application Development Using the Native Web Platform</strong>. Use this page to locate teaching flows, faculty resources, student starting points, demonstrations, checkpoints, and controlled diagnostic examples.</p>
+      </div>
+      <aside class="course-label" aria-label="Course delivery note">
+        <strong>Before teaching a module</strong>
+        <span>Read its overview, use the teaching flow as the classroom sequence, and confirm exposure boundaries in the code asset index.</span>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <div class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">⚠</span>
+      <p><strong>Faculty-facing material:</strong> This site includes completed references and intentionally broken diagnostics. Do not share this index with students during an active assignment unless you are comfortable exposing those materials.</p>
+    </div>
+
+    <section class="intro-grid" aria-labelledby="start-title">
+      <div class="panel">
+        <p class="eyebrow">Start here</p>
+        <h2 id="start-title">Instructor launch sequence</h2>
+        <ol class="instruction-list">
+          <li><span>Open the module overview to confirm the goal, starting state, and stopping boundary.</span></li>
+          <li><span>Teach from <strong>INSTRUCTOR-TEACHING-FLOW.md</strong>. It is the primary classroom document.</span></li>
+          <li><span>Use <strong>CODE-ASSET-INDEX.md</strong> to distinguish student starters, instructor demonstrations, completed references, and controlled failures.</span></li>
+          <li><span>Run HTML examples through GitHub Pages or a local HTTP server. Do not rely on direct <code>file://</code> loading for module scripts, JSON, manifests, or service workers.</span></li>
+          <li><span>Before switching PWA checkpoints, clear site data and service workers or use a clean browser profile. Follow the module reset guidance.</span></li>
+        </ol>
+      </div>
+
+      <aside class="panel" aria-labelledby="folders-title">
+        <p class="eyebrow">Reconciled naming</p>
+        <h2 id="folders-title">Repository folder map</h2>
+        <p>The original exemplar and batch folders were renamed. Module subfolders and internal paths remain unchanged.</p>
+        <dl class="folder-map">
+          <div><dt>01</dt><dd><code>01-WORKFLOW-BASELINE/</code> · Module 01</dd></div>
+          <div><dt>02</dt><dd><code>02-ACCESSIBILITY/</code> · Modules 02–03</dd></div>
+          <div><dt>03</dt><dd><code>03-RESPONSIVE-SYSTEMS/</code> · Modules 04–05</dd></div>
+          <div><dt>04</dt><dd><code>04-BROWSER-APPLICATION/</code> · Modules 06–08</dd></div>
+          <div><dt>05</dt><dd><code>05-PWA-CORE/</code> · Modules 09–12</dd></div>
+          <div><dt>06</dt><dd><code>06-PWA-COMPLETION/</code> · Modules 13–14</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <nav class="arc-nav" aria-labelledby="arc-title">
+      <p class="eyebrow">Course map</p>
+      <h2 id="arc-title">Jump to a project arc</h2>
+      <div class="arc-grid">
+      <a class="arc-card" href="#workflow">
+        <span class="arc-number">01</span>
+        <span><strong>Workflow Baseline</strong><small>Module 01</small></span>
+      </a>
+      <a class="arc-card" href="#accessibility">
+        <span class="arc-number">02</span>
+        <span><strong>Accessibility</strong><small>Modules 02–03</small></span>
+      </a>
+      <a class="arc-card" href="#responsive">
+        <span class="arc-number">03</span>
+        <span><strong>Responsive Systems</strong><small>Modules 04–05</small></span>
+      </a>
+      <a class="arc-card" href="#browser-app">
+        <span class="arc-number">04</span>
+        <span><strong>Browser Application</strong><small>Modules 06–08</small></span>
+      </a>
+      <a class="arc-card" href="#pwa-core">
+        <span class="arc-number">05</span>
+        <span><strong>PWA Core</strong><small>Modules 09–12</small></span>
+      </a>
+      <a class="arc-card" href="#pwa-completion">
+        <span class="arc-number">06</span>
+        <span><strong>PWA Completion</strong><small>Modules 13–14</small></span>
+      </a></div>
+    </nav>
+
+    <section class="search-panel" aria-label="Filter module resources">
+      <div>
+        <label for="resource-search">Filter modules and resources</label>
+        <input id="resource-search" type="search" placeholder="Try: keyboard, localStorage, manifest, offline, portfolio" autocomplete="off">
+      </div>
+      <p id="search-meta" class="search-meta" aria-live="polite">Showing all 14 modules</p>
+    </section>
+
+    <div id="empty-state" class="empty-state" data-visible="false">No modules match that search. Try a broader keyword.</div>
+
+    
+  <section class="course-section" id="workflow" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 01 · Module 01</p>
+        <h2>Workflow Baseline</h2>
+        <p>Establish the repository, deployment, verification, and progressive-enhancement workflow used throughout the course.</p>
+      </div>
+      <code>01-WORKFLOW-BASELINE/</code>
+    </div>
+    
+    <div class="module-grid">
+    <article class="module-card" id="module-01" data-search="01 workflow baseline establish a semantic baseline, responsive refinement, javascript enhancement, github pages deployment, and a repeatable verification habit. github pages deployment check meeting 1 exit check partner verification card starter instructions preview starter project log workflow demo guide 01 semantic baseline 02 responsive layout 03 enhanced and verified keyboard focus diagnostic guide open keyboard focus diagnostic">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">01</span>
+        <div>
+          <p class="eyebrow">Module 01</p>
+          <h3>Workflow Baseline</h3>
+        </div>
+      </div>
+      <p class="module-description">Establish a semantic baseline, responsive refinement, JavaScript enhancement, GitHub Pages deployment, and a repeatable verification habit.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/instructor-resources/GITHUB-PAGES-DEPLOYMENT-CHECK.md"><span>GitHub Pages deployment check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/instructor-resources/MEETING-01-EXIT-CHECK.md"><span>Meeting 1 exit check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/instructor-resources/PARTNER-VERIFICATION-CARD.md"><span>Partner verification card</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/starter/workshop-check-in-starter/README.md"><span>Starter instructions</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/starter/workshop-check-in-starter/index.html"><span>Preview starter</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/starter/workshop-check-in-starter/PROJECT_LOG.md"><span>Project log</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/demo/workflow-demo/README.md"><span>Workflow demo guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/demo/workflow-demo/checkpoints/01-semantic-baseline/index.html"><span>01 Semantic baseline</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/demo/workflow-demo/checkpoints/02-responsive-layout/index.html"><span>02 Responsive layout</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/demo/workflow-demo/checkpoints/03-enhanced-and-verified/index.html"><span>03 Enhanced and verified</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/broken/keyboard-focus-diagnostic/README.md"><span>Keyboard focus diagnostic guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./01-WORKFLOW-BASELINE/broken/keyboard-focus-diagnostic/index.html"><span>Open keyboard focus diagnostic</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article></div>
+  </section>
+  <section class="course-section" id="accessibility" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 02 · Modules 02–03</p>
+        <h2>Accessibility</h2>
+        <p>Diagnose and repair an interface using semantic HTML, native controls, keyboard testing, focus visibility, feedback, and responsive behavior.</p>
+      </div>
+      <code>02-ACCESSIBILITY/</code>
+    </div>
+    
+        <details class="batch-files">
+          <summary>Batch-level faculty files <span class="count">4</span></summary>
+          <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/BATCH-README.md"><span>Batch guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/HANDOFF-SUMMARY.md"><span>Faculty handoff summary</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/SHARED-DEMO-PLAN.md"><span>Shared demo plan</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/SHARED-DEMO-CONTINUITY.md"><span>Shared demo continuity</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </details>
+    <div class="module-grid">
+    <article class="module-card" id="module-02" data-search="02 accessible interface foundations diagnose an inherited form, prioritize native controls and labels, and prepare a bounded accessibility refactor plan. accessibility observation worksheet refactor plan challenge card scanner interpretation notes legacy baseline instructions preview legacy baseline legacy baseline project log native controls and labels guide open native controls comparison 01 native control repair guide preview native control repair">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow">Module 02</p>
+          <h3>Accessible Interface Foundations</h3>
+        </div>
+      </div>
+      <p class="module-description">Diagnose an inherited form, prioritize native controls and labels, and prepare a bounded accessibility refactor plan.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/instructor-resources/ACCESSIBILITY-OBSERVATION-WORKSHEET.md"><span>Accessibility observation worksheet</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/instructor-resources/REFACTOR-PLAN-CHALLENGE-CARD.md"><span>Refactor plan challenge card</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/instructor-resources/SCANNER-INTERPRETATION-NOTES.md"><span>Scanner interpretation notes</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/00-legacy-baseline/README.md"><span>Legacy baseline instructions</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/00-legacy-baseline/index.html"><span>Preview legacy baseline</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/00-legacy-baseline/PROJECT_LOG.md"><span>Legacy baseline project log</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/demo/native-first-and-label-comparisons/README.md"><span>Native controls and labels guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-02/demo/native-first-and-label-comparisons/index.html"><span>Open native controls comparison</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/01-native-control-repair/README.md"><span>01 Native control repair guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/01-native-control-repair/index.html"><span>Preview native control repair</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      </div>
+    </article>
+    <article class="module-card" id="module-03" data-search="03 accessible interface refactor implement the planned repair, verify keyboard flow and focus, add usable feedback, and complete the accessible interface milestone. partner keyboard verification repair evidence loop submission evidence check continuing legacy baseline preview continuing baseline 02 targeted repair guide preview targeted repair 03 focus, feedback, and responsive guide preview focus state preview feedback state preview responsive state 04 completed reference guide preview completed reference">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">03</span>
+        <div>
+          <p class="eyebrow">Module 03</p>
+          <h3>Accessible Interface Refactor</h3>
+        </div>
+      </div>
+      <p class="module-description">Implement the planned repair, verify keyboard flow and focus, add usable feedback, and complete the accessible interface milestone.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/instructor-resources/PARTNER-KEYBOARD-VERIFICATION.md"><span>Partner keyboard verification</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/instructor-resources/REPAIR-EVIDENCE-LOOP.md"><span>Repair evidence loop</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/MODULE-03/instructor-resources/SUBMISSION-EVIDENCE-CHECK.md"><span>Submission evidence check</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/00-legacy-baseline/README.md"><span>Continuing legacy baseline</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/00-legacy-baseline/index.html"><span>Preview continuing baseline</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">8</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/02-targeted-repair/README.md"><span>02 Targeted repair guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/02-targeted-repair/index.html"><span>Preview targeted repair</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/03-focus-feedback-and-responsive/README.md"><span>03 Focus, feedback, and responsive guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/03-focus-feedback-and-responsive/focus-state/index.html"><span>Preview focus state</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/03-focus-feedback-and-responsive/feedback-state/index.html"><span>Preview feedback state</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/03-focus-feedback-and-responsive/responsive-state/index.html"><span>Preview responsive state</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/04-completed-reference/README.md"><span>04 Completed reference guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./02-ACCESSIBILITY/shared-demo/tutoring-session-request/04-completed-reference/index.html"><span>Preview completed reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      </div>
+    </article></div>
+  </section>
+  <section class="course-section" id="responsive" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 03 · Modules 04–05</p>
+        <h2>Responsive Systems</h2>
+        <p>Build and verify a maintainable responsive interface system around source order, reusable patterns, content-driven layout, reflow, and zoom.</p>
+      </div>
+      <code>03-RESPONSIVE-SYSTEMS/</code>
+    </div>
+    
+        <details class="batch-files">
+          <summary>Batch-level faculty files <span class="count">4</span></summary>
+          <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/BATCH-README.md"><span>Batch guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/HANDOFF-SUMMARY.md"><span>Faculty handoff summary</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/SHARED-DEMO-PLAN.md"><span>Shared demo plan</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/COURSE-CONTINUITY/SHARED-DEMO-CONTINUITY.md"><span>Continuity record</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </details>
+    <div class="module-grid">
+    <article class="module-card" id="module-04" data-search="04 responsive interface systems build a narrow-first campus service finder using logical source order, flexible cards, custom properties, and content-driven layout changes. content priority and source order reflow inspection card responsive primitives card starter instructions preview student starter project log 01 narrow semantic baseline 01 checkpoint guide 02 flexible card system 02 checkpoint guide 03 wider layout and reflow 03 checkpoint guide fixed-width diagnostic guide open fixed-width diagnostic">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">04</span>
+        <div>
+          <p class="eyebrow">Module 04</p>
+          <h3>Responsive Interface Systems</h3>
+        </div>
+      </div>
+      <p class="module-description">Build a narrow-first Campus Service Finder using logical source order, flexible cards, custom properties, and content-driven layout changes.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/instructor-resources/CONTENT-PRIORITY-AND-SOURCE-ORDER.md"><span>Content priority and source order</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/instructor-resources/REFLOW-INSPECTION-CARD.md"><span>Reflow inspection card</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/instructor-resources/RESPONSIVE-PRIMITIVES-CARD.md"><span>Responsive primitives card</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/starter/campus-service-finder/README.md"><span>Starter instructions</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/starter/campus-service-finder/index.html"><span>Preview student starter</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/starter/campus-service-finder/PROJECT_LOG.md"><span>Project log</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">6</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/01-narrow-semantic-baseline/index.html"><span>01 Narrow semantic baseline</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/01-narrow-semantic-baseline/README.md"><span>01 Checkpoint guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/02-flexible-card-system/index.html"><span>02 Flexible card system</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/02-flexible-card-system/README.md"><span>02 Checkpoint guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/03-wider-layout-and-reflow/index.html"><span>03 Wider layout and reflow</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/demo/campus-service-finder/checkpoints/03-wider-layout-and-reflow/README.md"><span>03 Checkpoint guide</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/broken/fixed-width-and-overflow-diagnostic/README.md"><span>Fixed-width diagnostic guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/broken/fixed-width-and-overflow-diagnostic/index.html"><span>Open fixed-width diagnostic</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article>
+    <article class="module-card" id="module-05" data-search="05 responsive interface milestone verify the continuing interface across widths and zoom, repair a consequential problem, deploy the result, and explain responsive decisions. milestone submission evidence partner reflow review three-width and zoom check continuing module 04 starter preview continuing application milestone reference guide preview milestone reference responsive decisions milestone layout diagnostic guide open milestone layout diagnostic">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">05</span>
+        <div>
+          <p class="eyebrow">Module 05</p>
+          <h3>Responsive Interface Milestone</h3>
+        </div>
+      </div>
+      <p class="module-description">Verify the continuing interface across widths and zoom, repair a consequential problem, deploy the result, and explain responsive decisions.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/instructor-resources/MILESTONE-SUBMISSION-EVIDENCE.md"><span>Milestone submission evidence</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/instructor-resources/PARTNER-REFLOW-REVIEW.md"><span>Partner reflow review</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/instructor-resources/THREE-WIDTH-AND-ZOOM-CHECK.md"><span>Three-width and zoom check</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/starter/campus-service-finder/README.md"><span>Continuing Module 04 starter</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-04/starter/campus-service-finder/index.html"><span>Preview continuing application</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/demo/campus-service-finder/checkpoints/04-milestone-reference/README.md"><span>Milestone reference guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/demo/campus-service-finder/checkpoints/04-milestone-reference/index.html"><span>Preview milestone reference</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/demo/campus-service-finder/checkpoints/04-milestone-reference/RESPONSIVE-DECISIONS.md"><span>Responsive decisions</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/broken/milestone-layout-diagnosis/README.md"><span>Milestone layout diagnostic guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./03-RESPONSIVE-SYSTEMS/MODULE-05/broken/milestone-layout-diagnosis/index.html"><span>Open milestone layout diagnostic</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article></div>
+  </section>
+  <section class="course-section" id="browser-app" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 04 · Modules 06–08</p>
+        <h2>Browser Application</h2>
+        <p>Extend the responsive interface with accessible behavior, client-side state, persistence, local data, resilient requests, and truthful fallback behavior.</p>
+      </div>
+      <code>04-BROWSER-APPLICATION/</code>
+    </div>
+    
+        <details class="batch-files">
+          <summary>Batch-level faculty files <span class="count">4</span></summary>
+          <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/BATCH-README.md"><span>Batch guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/HANDOFF-SUMMARY.md"><span>Faculty handoff summary</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/SHARED-DEMO-PLAN.md"><span>Shared demo plan</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/COURSE-CONTINUITY/SHARED-DEMO-CONTINUITY.md"><span>Continuity record</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </details>
+    <div class="module-grid">
+    <article class="module-card" id="module-06" data-search="06 progressive enhancement and accessible behavior add accessible filtering behavior while preserving a useful no-javascript baseline, predictable focus, and truthful state. dom and state reference no-js keyboard verification partner task check 05 filter baseline guide preview filter baseline 04 prior milestone reference 06 accessible filter guide preview accessible filter reference filter-state mismatch guide open filter-state mismatch">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">06</span>
+        <div>
+          <p class="eyebrow">Module 06</p>
+          <h3>Progressive Enhancement and Accessible Behavior</h3>
+        </div>
+      </div>
+      <p class="module-description">Add accessible filtering behavior while preserving a useful no-JavaScript baseline, predictable focus, and truthful state.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/instructor-resources/DOM-AND-STATE-REFERENCE.md"><span>DOM and state reference</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/instructor-resources/NO-JS-KEYBOARD-VERIFICATION.md"><span>No-JS keyboard verification</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/instructor-resources/PARTNER-TASK-CHECK.md"><span>Partner task check</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/05-filter-baseline/README.md"><span>05 Filter baseline guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/05-filter-baseline/index.html"><span>Preview filter baseline</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/04-milestone-reference/index.html"><span>04 Prior milestone reference</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/06-accessible-filter-reference/README.md"><span>06 Accessible filter guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/06-accessible-filter-reference/index.html"><span>Preview accessible filter reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/broken/filter-state-mismatch/README.md"><span>Filter-state mismatch guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-06/broken/filter-state-mismatch/index.html"><span>Open filter-state mismatch</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article>
+    <article class="module-card" id="module-07" data-search="07 persistent browser state teach a complete save, reload, restore, and clear cycle using bounded localstorage data and synchronized rendering. partner state-cycle check reload, restore, clear verification state shape and privacy 06 accessible filter starting state preview starting state 07 saved services guide preview saved services reference storage and render mismatch guide open storage and render mismatch">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">07</span>
+        <div>
+          <p class="eyebrow">Module 07</p>
+          <h3>Persistent Browser State</h3>
+        </div>
+      </div>
+      <p class="module-description">Teach a complete save, reload, restore, and clear cycle using bounded localStorage data and synchronized rendering.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/instructor-resources/PARTNER-STATE-CYCLE-CHECK.md"><span>Partner state-cycle check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/instructor-resources/RELOAD-RESTORE-CLEAR-VERIFICATION.md"><span>Reload, restore, clear verification</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/instructor-resources/STATE-SHAPE-AND-PRIVACY.md"><span>State shape and privacy</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/06-accessible-filter-reference/README.md"><span>06 Accessible filter starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/06-accessible-filter-reference/index.html"><span>Preview starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/07-saved-services-reference/README.md"><span>07 Saved services guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/07-saved-services-reference/index.html"><span>Preview saved services reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/broken/storage-and-render-mismatch/README.md"><span>Storage and render mismatch guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-07/broken/storage-and-render-mismatch/index.html"><span>Open storage and render mismatch</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article>
+    <article class="module-card" id="module-08" data-search="08 resilient data enhancement add one bounded asynchronous enhancement with local json, visible request states, useful fallback behavior, and milestone evidence. console and network evidence milestone submission evidence partner resilience review request cycle reference supplied data notes supplied availability json 07 saved services starting state preview starting state 08 resilient data guide preview resilient data reference request-path failure guide open request-path failure">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">08</span>
+        <div>
+          <p class="eyebrow">Module 08</p>
+          <h3>Resilient Data Enhancement</h3>
+        </div>
+      </div>
+      <p class="module-description">Add one bounded asynchronous enhancement with local JSON, visible request states, useful fallback behavior, and milestone evidence.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">6</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/CONSOLE-AND-NETWORK-EVIDENCE.md"><span>Console and network evidence</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/MILESTONE-SUBMISSION-EVIDENCE.md"><span>Milestone submission evidence</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/PARTNER-RESILIENCE-REVIEW.md"><span>Partner resilience review</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/REQUEST-CYCLE-REFERENCE.md"><span>Request cycle reference</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/supplied-data/README.md"><span>Supplied data notes</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/instructor-resources/supplied-data/availability.json"><span>Supplied availability JSON</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/07-saved-services-reference/README.md"><span>07 Saved services starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/07-saved-services-reference/index.html"><span>Preview starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/08-resilient-data-reference/README.md"><span>08 Resilient data guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/shared-demo/campus-service-finder/checkpoints/08-resilient-data-reference/index.html"><span>Preview resilient data reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/broken/request-path-and-loading-failure/README.md"><span>Request-path failure guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./04-BROWSER-APPLICATION/MODULE-08/broken/request-path-and-loading-failure/index.html"><span>Open request-path failure</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article></div>
+  </section>
+  <section class="course-section" id="pwa-core" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 05 · Modules 09–12</p>
+        <h2>PWA Core</h2>
+        <p>Launch the final PWA, establish architecture, add installability and an offline app shell, then verify update and resilience behavior.</p>
+      </div>
+      <code>05-PWA-CORE/</code>
+    </div>
+    
+        <details class="batch-files">
+          <summary>Batch-level faculty files <span class="count">4</span></summary>
+          <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/BATCH-README.md"><span>Batch guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/SHARED-PWA-PLAN.md"><span>Shared PWA plan</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/CONTINUITY/HANDOFF-SUMMARY.md"><span>Faculty handoff summary</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/CONTINUITY/SHARED-DEMO-CONTINUITY.md"><span>Shared demo continuity</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </details>
+    <div class="module-grid">
+    <article class="module-card" id="module-09" data-search="09 final pwa architecture define a bounded task and application architecture, begin a vertical slice, document the decision, and deploy the first working state. adr quality check github pages first-slice check partner task walkthrough task scope and boundary card vertical-slice verification card final pwa starter instructions preview final pwa starter project log adr template 09 architecture baseline guide preview architecture baseline 09 vertical slice guide preview vertical slice reference">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">09</span>
+        <div>
+          <p class="eyebrow">Module 09</p>
+          <h3>Final PWA Architecture</h3>
+        </div>
+      </div>
+      <p class="module-description">Define a bounded task and application architecture, begin a vertical slice, document the decision, and deploy the first working state.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">5</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/instructor-resources/ADR-001-QUALITY-CHECK.md"><span>ADR quality check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/instructor-resources/GITHUB-PAGES-FIRST-SLICE-CHECK.md"><span>GitHub Pages first-slice check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/instructor-resources/PARTNER-TASK-WALKTHROUGH.md"><span>Partner task walkthrough</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/instructor-resources/TASK-SCOPE-AND-BOUNDARY-CARD.md"><span>Task scope and boundary card</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/instructor-resources/VERTICAL-SLICE-VERIFICATION-CARD.md"><span>Vertical-slice verification card</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/starter/final-pwa-starter/README.md"><span>Final PWA starter instructions</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/starter/final-pwa-starter/index.html"><span>Preview final PWA starter</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/starter/final-pwa-starter/PROJECT_LOG.md"><span>Project log</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-09/starter/final-pwa-starter/docs/ADR-001.md"><span>ADR template</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-task-and-architecture-baseline/README.md"><span>09 Architecture baseline guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-task-and-architecture-baseline/index.html"><span>Preview architecture baseline</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-vertical-slice-reference/README.md"><span>09 Vertical slice guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-vertical-slice-reference/index.html"><span>Preview vertical slice reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      </div>
+    </article>
+    <article class="module-card" id="module-10" data-search="10 web app manifests and installability add and verify a deployable manifest, icons, metadata, repository-subpath-safe paths, and installability evidence. deployed manifest inspection icon legibility check manifest field and path reference partner installability review 09 vertical slice starting state preview starting state 10 installable reference guide preview installable reference manifest file manifest-path failure guide open manifest-path failure">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">10</span>
+        <div>
+          <p class="eyebrow">Module 10</p>
+          <h3>Web App Manifests and Installability</h3>
+        </div>
+      </div>
+      <p class="module-description">Add and verify a deployable manifest, icons, metadata, repository-subpath-safe paths, and installability evidence.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/instructor-resources/DEPLOYED-MANIFEST-INSPECTION.md"><span>Deployed manifest inspection</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/instructor-resources/ICON-LEGIBILITY-CHECK.md"><span>Icon legibility check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/instructor-resources/MANIFEST-FIELD-AND-PATH-REFERENCE.md"><span>Manifest field and path reference</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/instructor-resources/PARTNER-INSTALLABILITY-REVIEW.md"><span>Partner installability review</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-vertical-slice-reference/README.md"><span>09 Vertical slice starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/09-vertical-slice-reference/index.html"><span>Preview starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/10-installable-reference/README.md"><span>10 Installable reference guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/10-installable-reference/index.html"><span>Preview installable reference</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/10-installable-reference/manifest.webmanifest"><span>Manifest file</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/broken/manifest-path-and-json-failure/README.md"><span>Manifest-path failure guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-10/broken/manifest-path-and-json-failure/index.html"><span>Open manifest-path failure</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article>
+    <article class="module-card" id="module-11" data-search="11 service workers and offline app shells add a bounded service worker and explicit app-shell cache so the primary task remains usable after a controlled offline transition. app-shell asset review controlled offline task check service-worker lifecycle control worker and cache reset 10 installable starting state preview starting state 11 offline-shell guide preview offline-shell reference service worker source stale-cache diagnostic guide reset/staging utility open baseline stage open broken update stage">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">11</span>
+        <div>
+          <p class="eyebrow">Module 11</p>
+          <h3>Service Workers and Offline App Shells</h3>
+        </div>
+      </div>
+      <p class="module-description">Add a bounded service worker and explicit app-shell cache so the primary task remains usable after a controlled offline transition.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/instructor-resources/APP-SHELL-ASSET-REVIEW.md"><span>App-shell asset review</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/instructor-resources/CONTROLLED-OFFLINE-TASK-CHECK.md"><span>Controlled offline task check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/instructor-resources/SERVICE-WORKER-LIFECYCLE-CONTROL.md"><span>Service-worker lifecycle control</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/instructor-resources/WORKER-CACHE-RESET.md"><span>Worker and cache reset</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/10-installable-reference/README.md"><span>10 Installable starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/10-installable-reference/index.html"><span>Preview starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/11-offline-shell-reference/README.md"><span>11 Offline-shell guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/11-offline-shell-reference/index.html"><span>Preview offline-shell reference</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/11-offline-shell-reference/service-worker.js"><span>Service worker source</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/broken/stale-cache-and-missing-shell-asset/README.md"><span>Stale-cache diagnostic guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/broken/stale-cache-and-missing-shell-asset/prepare_stage.py"><span>Reset/staging utility</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/broken/stale-cache-and-missing-shell-asset/stages/baseline/index.html"><span>Open baseline stage</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-11/broken/stale-cache-and-missing-shell-asset/stages/broken-update/index.html"><span>Open broken update stage</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article>
+    <article class="module-card" id="module-12" data-search="12 pwa resilience milestone verify and repair normal online, controlled offline, intentional update, and optional-current-data failure states without adding features. milestone evidence and truthful claims partner resilience review resilience verification matrix targeted repair loop 11 offline-shell starting state preview starting state 12 resilience milestone guide preview resilience milestone service worker source update and fallback diagnostic guide reset/staging utility open baseline stage open broken update stage open repaired stage">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">12</span>
+        <div>
+          <p class="eyebrow">Module 12</p>
+          <h3>PWA Resilience Milestone</h3>
+        </div>
+      </div>
+      <p class="module-description">Verify and repair normal online, controlled offline, intentional update, and optional-current-data failure states without adding features.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span><span class="status-tag diagnostic-tag">Diagnostic</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/instructor-resources/MILESTONE-EVIDENCE-AND-TRUTHFUL-CLAIMS.md"><span>Milestone evidence and truthful claims</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/instructor-resources/PARTNER-RESILIENCE-REVIEW.md"><span>Partner resilience review</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/instructor-resources/RESILIENCE-VERIFICATION-MATRIX.md"><span>Resilience verification matrix</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/instructor-resources/TARGETED-REPAIR-LOOP.md"><span>Targeted repair loop</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/11-offline-shell-reference/README.md"><span>11 Offline-shell starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/11-offline-shell-reference/index.html"><span>Preview starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/12-resilience-milestone-reference/README.md"><span>12 Resilience milestone guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/12-resilience-milestone-reference/index.html"><span>Preview resilience milestone</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/shared-demo/field-notes-tracker/checkpoints/12-resilience-milestone-reference/service-worker.js"><span>Service worker source</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Controlled diagnostic assets <span class="count">5</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/broken/update-and-fallback-mismatch/README.md"><span>Update and fallback diagnostic guide</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/broken/update-and-fallback-mismatch/prepare_stage.py"><span>Reset/staging utility</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/broken/update-and-fallback-mismatch/stages/baseline/index.html"><span>Open baseline stage</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/broken/update-and-fallback-mismatch/stages/broken-update/index.html"><span>Open broken update stage</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li><li><a class="resource-link" href="./05-PWA-CORE/MODULE-12/broken/update-and-fallback-mismatch/stages/repaired/index.html"><span>Open repaired stage</span><span class="resource-type type-diagnostic">Diagnostic</span></a></li></ul>
+      </details>
+      </div>
+    </article></div>
+  </section>
+  <section class="course-section" id="pwa-completion" data-section>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Folder 06 · Modules 13–14</p>
+        <h2>PWA Completion</h2>
+        <p>Complete targeted refinement, final readiness, live demonstration, portfolio explanation, and course synthesis without reopening the project scope.</p>
+      </div>
+      <code>06-PWA-COMPLETION/</code>
+    </div>
+    
+        <details class="batch-files">
+          <summary>Batch-level faculty files <span class="count">5</span></summary>
+          <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/BATCH-README.md"><span>Batch guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/CONTINUITY/FINAL-HANDOFF-SUMMARY.md"><span>Final handoff summary</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/CONTINUITY/ARCHIVE-GUIDANCE.md"><span>Archive guidance</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/CONTINUITY/COURSE-DELIVERY-KIT-COMPLETION-RECORD.md"><span>Completion record</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/SHARED-PWA-CONTINUITY.md"><span>Shared PWA continuity</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </details>
+    <div class="module-grid">
+    <article class="module-card" id="module-13" data-search="13 targeted pwa refinement and final readiness observe the deployed task without coaching, select the highest-value issue, make one or two bounded refinements, verify, and prepare the final demonstration. final demonstration and portfolio guide final-ready deployment and pwa check instructor observation sheet targeted repair verification uncoached walkthrough and triage 12 resilience starting state preview resilience starting state 13 refinement-start guide preview refinement-start checkpoint module 13 demo notes 13 targeted refinement guide preview targeted refinement reference">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">13</span>
+        <div>
+          <p class="eyebrow">Module 13</p>
+          <h3>Targeted PWA Refinement and Final Readiness</h3>
+        </div>
+      </div>
+      <p class="module-description">Observe the deployed task without coaching, select the highest-value issue, make one or two bounded refinements, verify, and prepare the final demonstration.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">5</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/instructor-resources/FINAL-DEMONSTRATION-AND-PORTFOLIO-GUIDE.md"><span>Final demonstration and portfolio guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/instructor-resources/FINAL-READY-DEPLOYMENT-AND-PWA-CHECK.md"><span>Final-ready deployment and PWA check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/instructor-resources/INSTRUCTOR-OBSERVATION-SHEET.md"><span>Instructor observation sheet</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/instructor-resources/TARGETED-REPAIR-VERIFICATION.md"><span>Targeted repair verification</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/instructor-resources/UNCOACHED-WALKTHROUGH-AND-TRIAGE.md"><span>Uncoached walkthrough and triage</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">4</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/12-resilience-milestone-reference/README.md"><span>12 Resilience starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/12-resilience-milestone-reference/index.html"><span>Preview resilience starting state</span><span class="resource-type type-preview">Live preview</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-refinement-start/README.md"><span>13 Refinement-start guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-refinement-start/index.html"><span>Preview refinement-start checkpoint</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-13/demo/README.md"><span>Module 13 demo notes</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-targeted-refinement-reference/README.md"><span>13 Targeted refinement guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-targeted-refinement-reference/index.html"><span>Preview targeted refinement reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      </div>
+    </article>
+    <article class="module-card" id="module-14" data-search="14 final pwa demonstration and course synthesis demonstrate the stable deployed pwa, explain selected decisions and verified conditions, identify a limitation, and synthesize the course experience. course synthesis exit prompt field notes tracker demonstration model final demonstration sequence final link, revision, and pwa check instructor timing and observation sheet portfolio explanation check 13 targeted refinement starting state preview final-ready starting state module 14 demo notes 14 final demonstration guide preview final demonstration reference">
+      <div class="module-heading">
+        <span class="module-number" aria-hidden="true">14</span>
+        <div>
+          <p class="eyebrow">Module 14</p>
+          <h3>Final PWA Demonstration and Course Synthesis</h3>
+        </div>
+      </div>
+      <p class="module-description">Demonstrate the stable deployed PWA, explain selected decisions and verified conditions, identify a limitation, and synthesize the course experience.</p>
+      <div class="status-tags"><span class="status-tag starter-tag">Starter path</span><span class="status-tag demo-tag">Demo assets</span></div>
+      <h4>Primary faculty files</h4>
+      <ul class="resource-list primary-links"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/README.md"><span>Module overview</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/INSTRUCTOR-TEACHING-FLOW.md"><span>Instructor teaching flow</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/CODE-ASSET-INDEX.md"><span>Code asset index</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      <div class="details-stack">
+        
+      <details>
+        <summary>Instructor resources <span class="count">6</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/COURSE-SYNTHESIS-EXIT-PROMPT.md"><span>Course synthesis exit prompt</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/FIELD-NOTES-TRACKER-DEMONSTRATION-MODEL.md"><span>Field Notes Tracker demonstration model</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/FINAL-DEMONSTRATION-SEQUENCE.md"><span>Final demonstration sequence</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/FINAL-LINK-REVISION-AND-PWA-CHECK.md"><span>Final link, revision, and PWA check</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/INSTRUCTOR-TIMING-AND-OBSERVATION-SHEET.md"><span>Instructor timing and observation sheet</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/instructor-resources/PORTFOLIO-EXPLANATION-CHECK.md"><span>Portfolio explanation check</span><span class="resource-type type-doc">Document</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Student starting point <span class="count">2</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-targeted-refinement-reference/README.md"><span>13 Targeted refinement starting state</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/13-targeted-refinement-reference/index.html"><span>Preview final-ready starting state</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      <details>
+        <summary>Demonstrations and checkpoints <span class="count">3</span></summary>
+        <ul class="resource-list"><li><a class="resource-link" href="./06-PWA-COMPLETION/MODULE-14/demo/README.md"><span>Module 14 demo notes</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/14-final-demonstration-reference/README.md"><span>14 Final demonstration guide</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./06-PWA-COMPLETION/shared-demo/field-notes-tracker/checkpoints/14-final-demonstration-reference/index.html"><span>Preview final demonstration reference</span><span class="resource-type type-preview">Live preview</span></a></li></ul>
+      </details>
+        
+      </div>
+    </article></div>
+  </section>
+
+    <section class="reference-section" id="course-reference" aria-labelledby="reference-title">
+      <div class="reference-grid">
+        <div class="panel">
+          <p class="eyebrow">Course-wide guidance</p>
+          <h2 id="reference-title">Canonical faculty references</h2>
+          <p>Use these files when resolving delivery conventions, asset exposure, continuity, or maintenance questions that span more than one module.</p>
+        </div>
+        <div class="panel">
+          <ul class="resource-list"><li><a class="resource-link" href="./COURSE-REFERENCE/DELIVERY-KIT-STANDARD.md"><span>Delivery Kit Standard</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./COURSE-REFERENCE/DELIVERY-KIT-DECISIONS.md"><span>Delivery Kit Decisions</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./COURSE-REFERENCE/COURSE-ASSET-REGISTRY.md"><span>Course Asset Registry</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./COURSE-REFERENCE/BATCH-PRODUCTION-MAP.md"><span>Batch Production Map</span><span class="resource-type type-doc">Document</span></a></li><li><a class="resource-link" href="./COURSE-REFERENCE/SHARED-DEMO-CONTINUITY.md"><span>Shared Demo Continuity</span><span class="resource-type type-doc">Document</span></a></li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p>CPSI 22003 Web Development II · Instructor-facing course delivery index</p>
+      <a class="top-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector('#resource-search');
+    const moduleCards = [...document.querySelectorAll('.module-card')];
+    const courseSections = [...document.querySelectorAll('[data-section]')];
+    const searchMeta = document.querySelector('#search-meta');
+    const emptyState = document.querySelector('#empty-state');
+
+    function filterModules() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      moduleCards.forEach((card) => {
+        const matches = !query || card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      courseSections.forEach((section) => {
+        const hasVisibleModule = [...section.querySelectorAll('.module-card')].some((card) => !card.hidden);
+        section.hidden = !hasVisibleModule;
+      });
+
+      searchMeta.textContent = query
+        ? `Showing ${visibleCount} of 14 modules`
+        : 'Showing all 14 modules';
+      emptyState.dataset.visible = visibleCount === 0 ? 'true' : 'false';
+    }
+
+    searchInput.addEventListener('input', filterModules);
+  </script>
+</body>
+</html>

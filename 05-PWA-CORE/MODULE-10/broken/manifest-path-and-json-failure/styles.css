@@ -1,0 +1,35 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #17202a;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(100% - 2rem, 48rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+}
+
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+a {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 2px solid #185f8d;
+  border-radius: 0.4rem;
+  color: #185f8d;
+  font-weight: 700;
+}
+
+a:focus-visible {
+  outline: 0.2rem solid #111111;
+  outline-offset: 0.2rem;
+}

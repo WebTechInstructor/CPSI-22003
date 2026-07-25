@@ -1,0 +1,18 @@
+:root { font-family: system-ui, sans-serif; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1rem; }
+.panel { width: min(100%, 34rem); margin-inline: auto; }
+label { display: block; margin-block: 1rem 0.35rem; font-weight: 700; }
+select { width: 100%; padding: 0.75rem; font: inherit; }
+.save-control {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: #174ea6;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+/* Intentionally flawed: this removes the browser's visible focus indicator. */
+.save-control:focus { outline: none; }

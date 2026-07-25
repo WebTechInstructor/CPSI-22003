@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office Hours RSVP Diagnostic</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>Office Hours RSVP</h1>
+    <p>Choose a topic, then save your RSVP.</p>
+
+    <label for="topic">Topic</label>
+    <select id="topic">
+      <option>Repository workflow</option>
+      <option>HTML structure</option>
+    </select>
+
+    <!-- Intentionally flawed: focusable and clickable is not the same as a button. -->
+    <div class="save-control" tabindex="0">Save RSVP</div>
+    <p id="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

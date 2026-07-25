@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Service Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="page-shell">
+        <p class="site-name">Campus Support</p>
+      </div>
+    </header>
+    <main id="main-content" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-heading">
+        <div class="intro-copy">
+          <p class="eyebrow">Find support</p>
+          <h1 id="page-heading">Campus Service Finder</h1>
+          <p class="lede">Browse supplied campus services, understand what each one offers, and choose a clear next action.</p>
+        </div>
+
+        <nav class="category-nav" aria-label="Service categories">
+          <p class="category-label">Jump to a category</p>
+          <ul class="category-links">
+            <li><a href="#services">All services</a></li>
+            <li><a href="#academic-success">Academic support</a></li>
+            <li><a href="#counseling">Wellness</a></li>
+            <li><a href="#financial-aid">Money and essentials</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="filter-panel" aria-labelledby="filter-heading" hidden>
+        <h2 id="filter-heading">Filter services</h2>
+        <div class="filter-controls" aria-label="Service category filter">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All services</button>
+          <button class="filter-button" type="button" data-filter="academic" aria-pressed="false">Academic support</button>
+          <button class="filter-button" type="button" data-filter="wellness" aria-pressed="false">Wellness</button>
+          <button class="filter-button" type="button" data-filter="essentials" aria-pressed="false">Money and essentials</button>
+        </div>
+        <p class="filter-status" role="status" aria-live="polite">Showing all 6 services.</p>
+      </section>
+      <section class="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Available services</h2>
+        <ul class="service-list" id="services">
+
+          <li class="service-item" id="academic-success" data-category="academic">
+            <article class="service-card">
+              <p class="service-category">Academic support</p>
+              <h3>Academic Success Center</h3>
+              <p>Peer tutoring, study planning, and support for challenging courses.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Mon-Fri, 9 a.m.-6 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Learning Commons, Room 210</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:academic-success@example.edu">Email Academic Success</a>
+            </article>
+          </li>
+          <li class="service-item" id="writing-center" data-category="academic">
+            <article class="service-card">
+              <p class="service-category">Academic support</p>
+              <h3>Writing Center</h3>
+              <p>Feedback on drafts, source use, organization, and revision strategies.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Mon-Thu, 10 a.m.-7 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Library, Room 118</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:writing-center@example.edu">Email the Writing Center</a>
+            </article>
+          </li>
+          <li class="service-item" id="counseling" data-category="wellness">
+            <article class="service-card">
+              <p class="service-category">Wellness</p>
+              <h3>Counseling and Wellness</h3>
+              <p>Short-term counseling, wellness consultations, and referrals.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Mon-Fri, 8 a.m.-5 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Student Center, Suite 140</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:counseling@example.edu">Email Counseling</a>
+            </article>
+          </li>
+          <li class="service-item" id="accessibility-resources" data-category="wellness">
+            <article class="service-card">
+              <p class="service-category">Wellness</p>
+              <h3>Accessibility Resources</h3>
+              <p>Accommodation coordination and access planning for courses and campus activities.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Mon-Fri, 8:30 a.m.-4:30 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Student Services, Room 225</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:access@example.edu">Email Accessibility Resources</a>
+            </article>
+          </li>
+          <li class="service-item" id="financial-aid" data-category="essentials">
+            <article class="service-card">
+              <p class="service-category">Money and essentials</p>
+              <h3>Financial Aid Support</h3>
+              <p>Help understanding aid offers, required documents, and account next steps.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Mon-Fri, 8 a.m.-5 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Administration, Room 105</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:financial-aid@example.edu">Email Financial Aid</a>
+            </article>
+          </li>
+          <li class="service-item" id="campus-pantry" data-category="essentials">
+            <article class="service-card">
+              <p class="service-category">Money and essentials</p>
+              <h3>Campus Pantry</h3>
+              <p>Groceries, hygiene supplies, and connections to community assistance.</p>
+              <dl class="service-details">
+                <div><dt>Hours</dt><dd>Tue-Thu, 11 a.m.-4 p.m.</dd></div>
+                <div><dt>Location</dt><dd>Community Hall, Room 012</dd></div>
+              </dl>
+              <a class="service-action" href="mailto:campus-pantry@example.edu">Email the Campus Pantry</a>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="page-shell">
+        <p>Course demonstration content. Contact details use the reserved example domain.</p>
+      </div>
+    </footer>
+  </body>
+</html>
