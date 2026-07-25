@@ -1,3 +1,6 @@
+---
+---
+
 # No-JavaScript and Keyboard Verification
 
 Record a specific result for each check.

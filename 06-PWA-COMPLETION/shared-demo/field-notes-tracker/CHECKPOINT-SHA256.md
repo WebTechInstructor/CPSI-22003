@@ -1,3 +1,6 @@
+---
+---
+
 # Field Notes Tracker Checkpoint SHA-256
 
 Finalized for the approved Batch 05 package on July 24, 2026.

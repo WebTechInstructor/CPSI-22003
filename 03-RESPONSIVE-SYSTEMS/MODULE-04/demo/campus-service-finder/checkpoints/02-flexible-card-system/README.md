@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 02: Flexible Card System
 
 ## Purpose

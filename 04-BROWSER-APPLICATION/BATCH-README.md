@@ -1,3 +1,6 @@
+---
+---
+
 # Batch 03 Browser Application: Modules 06-08
 
 **Course:** CPSI 22003 Web Development II  

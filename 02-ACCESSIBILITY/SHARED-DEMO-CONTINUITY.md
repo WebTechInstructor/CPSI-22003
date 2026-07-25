@@ -1,3 +1,6 @@
+---
+---
+
 # CPSI 22003 Shared Demonstration Continuity
 
 **Purpose:** Preserve the state, teaching boundaries, and reuse rules for instructor demonstration applications that continue across multiple modules.

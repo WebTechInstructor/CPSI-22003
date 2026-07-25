@@ -1,3 +1,6 @@
+---
+---
+
 # Diagnostic: Storage and Render Mismatch
 
 ## Purpose

@@ -1,3 +1,6 @@
+---
+---
+
 # Four-State Resilience Verification Matrix
 
 Begin online. Do not test offline behavior until the normal task works, the worker controls the page, and the expected cache is populated.

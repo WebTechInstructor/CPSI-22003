@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 03: Isolated Verification States
 
 **Audience:** Instructor-only  

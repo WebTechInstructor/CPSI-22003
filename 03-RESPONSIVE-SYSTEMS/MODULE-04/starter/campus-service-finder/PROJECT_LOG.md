@@ -1,3 +1,6 @@
+---
+---
+
 # Project Log
 
 Use this file only for meaningful progress, responsive decisions, verification results, or revisions.

@@ -1,3 +1,6 @@
+---
+---
+
 # Deployed Manifest Inspection
 
 Use the live GitHub Pages URL, not only local development.

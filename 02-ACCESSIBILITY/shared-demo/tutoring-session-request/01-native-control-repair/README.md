@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 01: Native Control Repair
 
 **Audience:** Instructor-only  

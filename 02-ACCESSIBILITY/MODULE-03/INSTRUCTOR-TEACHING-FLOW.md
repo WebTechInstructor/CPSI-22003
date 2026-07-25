@@ -1,3 +1,6 @@
+---
+---
+
 # Module 03 Instructor Notes: Teaching Flow
 
 ## Module Purpose

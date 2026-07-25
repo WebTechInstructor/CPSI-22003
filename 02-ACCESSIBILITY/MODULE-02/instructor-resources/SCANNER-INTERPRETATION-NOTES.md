@@ -1,3 +1,6 @@
+---
+---
+
 # Scanner Interpretation Notes: Instructor Guide
 
 ## Teaching Position

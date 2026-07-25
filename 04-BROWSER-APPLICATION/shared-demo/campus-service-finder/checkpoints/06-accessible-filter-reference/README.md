@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 06: Accessible Filter Reference
 
 ## Purpose

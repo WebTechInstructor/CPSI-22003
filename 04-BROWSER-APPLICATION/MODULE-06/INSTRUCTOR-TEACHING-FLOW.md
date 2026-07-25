@@ -1,3 +1,6 @@
+---
+---
+
 # Module 06 Instructor Notes: Teaching Flow
 
 ## Module Position

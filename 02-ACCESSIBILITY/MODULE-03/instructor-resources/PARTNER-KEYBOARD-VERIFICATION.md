@@ -1,3 +1,6 @@
+---
+---
+
 # Partner Keyboard Verification
 
 Test the author’s **live GitHub Pages site** when available. Do not inspect source first.

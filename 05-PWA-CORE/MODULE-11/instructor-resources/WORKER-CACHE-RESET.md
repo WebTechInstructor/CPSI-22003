@@ -1,3 +1,6 @@
+---
+---
+
 # Scoped Worker and Cache Reset
 
 Use this only when a clean demonstration state is needed.

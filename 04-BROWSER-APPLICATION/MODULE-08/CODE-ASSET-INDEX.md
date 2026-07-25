@@ -1,3 +1,6 @@
+---
+---
+
 # Module 08 Code Asset Index
 
 | Asset | Purpose and meeting use | Start | End and stop boundary | Audience | Key files | Deployment | Accessibility, failure points, and reset | Necessity |

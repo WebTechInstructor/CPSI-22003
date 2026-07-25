@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 03: Wider Layout and Reflow
 
 ## Purpose

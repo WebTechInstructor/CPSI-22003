@@ -1,3 +1,6 @@
+---
+---
+
 # Module 06 Code Asset Index
 
 | ID | Asset | Meeting use | Start | End | Audience | Files | Deployment | Accessibility | Likely failure | Necessity |

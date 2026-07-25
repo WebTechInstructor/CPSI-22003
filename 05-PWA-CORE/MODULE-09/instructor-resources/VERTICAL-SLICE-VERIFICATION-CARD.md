@@ -1,3 +1,6 @@
+---
+---
+
 # Vertical Slice Verification Card
 
 A vertical slice is one user-visible path from initial state to successful result.

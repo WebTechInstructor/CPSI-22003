@@ -1,3 +1,6 @@
+---
+---
+
 # Keyboard and Focus Diagnostic
 
 ## Purpose

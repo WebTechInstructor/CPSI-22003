@@ -1,3 +1,6 @@
+---
+---
+
 # Responsive Verification State
 
 ## Purpose

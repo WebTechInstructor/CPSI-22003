@@ -1,3 +1,6 @@
+---
+---
+
 # Assets
 
 No external images or media are required for the Workflow Baseline. Keep this

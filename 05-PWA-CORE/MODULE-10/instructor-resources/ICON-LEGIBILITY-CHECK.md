@@ -1,3 +1,6 @@
+---
+---
+
 # Icon Legibility Check
 
 Review the 192 and 512 PNG icons at normal and reduced display sizes.

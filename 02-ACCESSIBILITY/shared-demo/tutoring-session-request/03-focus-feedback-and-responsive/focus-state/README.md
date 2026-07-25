@@ -1,3 +1,6 @@
+---
+---
+
 # Focus Verification State
 
 ## Purpose

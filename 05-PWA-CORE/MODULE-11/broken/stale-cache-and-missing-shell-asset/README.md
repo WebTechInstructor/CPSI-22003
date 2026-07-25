@@ -1,3 +1,6 @@
+---
+---
+
 # Diagnostic: Stale Cache and Missing Shell Asset
 
 **Audience:** Instructor-only  

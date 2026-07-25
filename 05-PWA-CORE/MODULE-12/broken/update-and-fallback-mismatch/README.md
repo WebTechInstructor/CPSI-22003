@@ -1,3 +1,6 @@
+---
+---
+
 # Diagnostic: Update and Fallback Mismatch
 
 **Exposure:** Instructor-only  

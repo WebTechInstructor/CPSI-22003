@@ -1,3 +1,6 @@
+---
+---
+
 # Module 06 Instructor Delivery Kit
 
 **Module:** Progressive Enhancement and Accessible Behavior  

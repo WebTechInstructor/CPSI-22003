@@ -1,3 +1,6 @@
+---
+---
+
 # Manifest Field and Path Reference
 
 Use one valid `manifest.webmanifest` with no comments.

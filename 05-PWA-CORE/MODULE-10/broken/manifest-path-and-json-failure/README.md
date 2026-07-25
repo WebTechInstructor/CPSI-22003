@@ -1,3 +1,6 @@
+---
+---
+
 # Manifest Path and JSON Failure
 
 **Audience:** Instructor-only  

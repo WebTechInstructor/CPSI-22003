@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 01: Narrow Semantic Baseline
 
 ## Purpose

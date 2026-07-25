@@ -1,3 +1,6 @@
+---
+---
+
 # GitHub Pages First-Slice Check
 
 ## Repository

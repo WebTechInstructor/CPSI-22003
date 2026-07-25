@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 02: Targeted Label and Instruction Repair
 
 **Audience:** Instructor-only  

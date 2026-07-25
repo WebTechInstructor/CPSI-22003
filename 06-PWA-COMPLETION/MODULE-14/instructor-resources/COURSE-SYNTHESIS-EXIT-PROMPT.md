@@ -1,3 +1,6 @@
+---
+---
+
 # Course Synthesis Exit Prompt
 
 Respond briefly from evidence in your own final project.

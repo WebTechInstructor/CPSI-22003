@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 08: Resilient Data Reference
 
 ## Purpose

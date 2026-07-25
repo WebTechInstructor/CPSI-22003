@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 05: Filter Baseline
 
 ## Purpose

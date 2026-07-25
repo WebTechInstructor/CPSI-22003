@@ -1,3 +1,6 @@
+---
+---
+
 # Project Log: Instructor Evidence Example
 
 This file models evidence density for instructor calibration. Students should write about their own decisions and results.

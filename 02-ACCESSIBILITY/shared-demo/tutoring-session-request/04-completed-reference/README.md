@@ -1,3 +1,6 @@
+---
+---
+
 # Checkpoint 04: Completed Instructor Reference
 
 **Audience:** Instructor-only  

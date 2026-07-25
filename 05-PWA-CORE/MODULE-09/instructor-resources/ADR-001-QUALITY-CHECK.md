@@ -1,3 +1,6 @@
+---
+---
+
 # ADR-001 Quality Check
 
 A useful ADR records one choice that changes later code, maintenance, or verification.

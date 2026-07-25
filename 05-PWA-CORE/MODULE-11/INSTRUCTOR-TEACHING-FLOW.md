@@ -1,3 +1,6 @@
+---
+---
+
 # Module 11 Instructor Notes: Teaching Flow
 
 **Module:** Service Workers and Offline App Shells  

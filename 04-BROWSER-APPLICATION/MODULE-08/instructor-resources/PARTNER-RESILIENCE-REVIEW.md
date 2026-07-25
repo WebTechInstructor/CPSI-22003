@@ -1,3 +1,6 @@
+---
+---
+
 # Partner Resilience Review
 
 Test the author's live GitHub Pages URL before reading the code.

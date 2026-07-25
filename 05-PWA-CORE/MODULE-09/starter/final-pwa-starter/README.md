@@ -1,3 +1,6 @@
+---
+---
+
 # Final PWA Student Starter
 
 This starter provides a neutral native-web repository structure for an individual final PWA. It runs before project behavior is added, but it does not complete any assessed project decision.

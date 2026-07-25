@@ -1,3 +1,6 @@
+---
+---
+
 # Project Log: Accessibility Observation and Refactor Plan
 
 ## Primary Task Check

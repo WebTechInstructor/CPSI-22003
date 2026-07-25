@@ -1,3 +1,6 @@
+---
+---
+
 # Narrow and Wide Reflow Inspection
 
 Check the primary task at a narrow and a wider width. Use a medium width when the layout changes.
